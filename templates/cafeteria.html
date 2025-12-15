@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetería Dulce Aroma</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>☕ Cafetería Dulce Aroma</h1>
+            <p class="subtitle">Tu café favorito, ahora más cerca</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('productos')">🛍️ Productos</button>
+            <button class="tab" onclick="showSection('carrito')">🛒 Carrito (<span id="cart-count">0</span>)</button>
+            <button class="tab" onclick="showSection('pedidos')">📋 Mis Pedidos</button>
+            <button class="tab" onclick="showSection('inventario')">📦 Inventario</button>
+        </div>
+
+        <!-- Sección Productos -->
+        <div id="productos" class="section active">
+            <h2>Nuestros Productos</h2>
+            <div class="products-grid" id="products-list"></div>
+        </div>
+
+        <!-- Sección Carrito -->
+        <div id="carrito" class="section">
+            <h2>Mi Carrito</h2>
+            <div id="cart-items"></div>
+            <div class="cart-summary" id="cart-summary" style="display: none;">
+                <h3>Resumen del Pedido</h3>
+                <p>Subtotal: $<span id="subtotal">0</span></p>
+                <p>IVA (19%): $<span id="tax">0</span></p>
+                <h2>Total: $<span id="total">0</span></h2>
+                <button class="btn btn-success" onclick="showCheckout()">Proceder al Pago</button>
+            </div>
+        </div>
+
+        <!-- Sección Pedidos -->
+        <div id="pedidos" class="section">
+            <h2>Historial de Pedidos</h2>
+            <div class="order-history" id="orders-list"></div>
+        </div>
+
+        <!-- Sección Inventario -->
+        <div id="inventario" class="section">
+            <h2>Gestión de Inventario</h2>
+            <button class="btn btn-primary" onclick="showAddProductForm()">➕ Agregar Producto</button>
+            
+            <div id="add-product-form" class="add-product-form">
+                <h3>Nuevo Producto</h3>
+                <div class="form-group">
+                    <label>Nombre:</label>
+                    <input type="text" id="new-product-name">
+                </div>
+                <div class="form-group">
+                    <label>Descripción:</label>
+                    <input type="text" id="new-product-desc">
+                </div>
+                <div class="form-group">
+                    <label>Precio:</label>
+                    <input type="number" id="new-product-price">
+                </div>
+                <div class="form-group">
+                    <label>Stock:</label>
+                    <input type="number" id="new-product-stock">
+                </div>
+                <button class="btn btn-success" onclick="addNewProduct()">Guardar</button>
+                <button class="btn btn-secondary" onclick="hideAddProductForm()">Cancelar</button>
+            </div>
+
+            <table class="inventory-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="inventory-list"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal de Pago -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <h2>Finalizar Pedido</h2>
+            
+            <div class="form-group">
+                <label>Nombre Completo:</label>
+                <input type="text" id="customer-name">
+            </div>
+            
+            <div class="form-group">
+                <label>Dirección de Entrega:</label>
+                <input type="text" id="customer-address">
+            </div>
+            
+            <div class="form-group">
+                <label>Teléfono:</label>
+                <input type="tel" id="customer-phone">
+            </div>
+
+            <h3>Método de Pago</h3>
+            <div class="payment-methods">
+                <div class="payment-method" onclick="selectPayment('efectivo')">
+                    💵 Efectivo
+                </div>
+                <div class="payment-method" onclick="selectPayment('tarjeta')">
+                    💳 Tarjeta
+                </div>
+                <div class="payment-method" onclick="selectPayment('transferencia')">
+                    🏦 Transferencia
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <h3>Total a Pagar: $<span id="checkout-total">0</span></h3>
+            </div>
+
+            <button class="btn btn-success" onclick="confirmOrder()">Confirmar Pedido</button>
+            <button class="btn btn-secondary" onclick="closeCheckout()">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
